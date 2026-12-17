@@ -132,12 +132,16 @@ export function startActivePolling(poll, {
     run(polls % fullEvery === 0)
   }
   const unwatch = watch((visible) => {
-    if (visible === shown) return
+    if (stopped || visible === shown) return
     const returning = shown === false
     shown = visible
     clearTimeout(timer)
     timer = null
-    if (!visible) return
+    if (!visible) {
+      // The next return requests a full poll itself.
+      pendingFull = false
+      return
+    }
     if (returning) run(true)
     else schedule()
   })

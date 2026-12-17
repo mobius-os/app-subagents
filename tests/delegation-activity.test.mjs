@@ -389,3 +389,41 @@ test('a list whose only unfinished helper is waiting polls one narrow window', a
   assert.deepEqual(state.requests, [21, 21], 'no full-list re-read while a helper waits')
   assert.equal(state.stopped, false, 'polling continues for the whole wait')
 })
+
+test('hiding again while a full refresh is queued does not duplicate it on return', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] })
+  const visibility = visibilityHarness()
+  const polls = []
+  let finish
+  const stop = startActivePolling(full => {
+    polls.push(full)
+    if (polls.length === 1) return new Promise(resolve => { finish = resolve })
+  }, { intervalMs: 1000, watch: visibility.watch })
+  try {
+    mock.timers.tick(1000)
+    visibility.set(false)
+    visibility.set(true)
+    visibility.set(false)
+    finish()
+    await new Promise(setImmediate)
+    assert.deepEqual(polls, [false])
+    visibility.set(true)
+    await new Promise(setImmediate)
+    assert.deepEqual(polls, [false, true])
+    mock.timers.tick(1000)
+    assert.deepEqual(polls, [false, true, false])
+  } finally {
+    stop()
+    mock.timers.reset()
+  }
+})
+
+test('a late visibility callback cannot restart a stopped poller', () => {
+  const visibility = visibilityHarness()
+  const polls = []
+  const stop = startActivePolling(full => { polls.push(full) }, { watch: visibility.watch })
+  visibility.set(false)
+  stop()
+  visibility.set(true)
+  assert.deepEqual(polls, [])
+})
