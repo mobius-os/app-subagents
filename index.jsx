@@ -45,10 +45,12 @@ const CSS = `
   color: var(--text); font-weight: 750; }
 .sa-titles { min-width: 0; }
 .sa-title { font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
-.sa-refresh { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 10px;
+/* Icon-only: a 36px visible box with a 44px hit area. */
+.sa-refresh { position: relative; margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 9px;
   display: grid; place-items: center; color: var(--muted); background: transparent; cursor: pointer; }
 @media (hover: hover) { .sa-refresh:hover:not(:disabled) { color: var(--text); background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); } }
 .sa-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sa-refresh::after { content: ''; position: absolute; inset: -4px; }
 .sa-refresh:disabled { opacity: .5; cursor: default; }
 .sa-refresh.is-spinning svg { animation: sa-spin .7s linear infinite; }
 
@@ -86,10 +88,13 @@ const CSS = `
   font: 13px/1.5 var(--font); color: var(--text); scrollbar-width: none; }
 .sa-run-result::-webkit-scrollbar { display: none; }
 .sa-run-actions { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
-/* Secondary (outline) shape: the stop action is a row-level action, not the screen's main task. */
-.sa-action { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 0;
-  box-shadow: inset 0 0 0 1px var(--border); background: transparent; color: var(--text);
-  font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+/* Möbius's question-block Submit size, outlined secondary: the stop action is a row-level action,
+   not the screen's main task. A coarse pointer gets a 44px band. */
+.sa-action { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: fit-content; min-height: var(--card-action-height, 36px); padding: 0 var(--card-action-pad, 16px);
+  border: 1px solid var(--border); border-radius: var(--card-action-radius, 9px); background: transparent; color: var(--text);
+  font: 600 var(--card-action-font, 14px)/1.2 var(--font); white-space: nowrap; cursor: pointer; }
+@media (any-pointer: coarse) { .sa-action::after { content: ''; position: absolute; inset: -5px 0; } }
 @media (hover: hover) { .sa-action:hover { background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); } }
 .sa-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sa-action.is-danger { color: var(--danger-text, var(--danger)); }
@@ -141,12 +146,14 @@ const CSS = `
 .sa-message svg { flex: 0 0 auto; margin-top: 1px; }
 .sa-message.is-warn { color: var(--danger-text, var(--danger)); }
 
-.sa-settings { margin-top: 13px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .55fr); gap: 10px; }
-.sa-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.sa-label { font-size: 12px; font-weight: 650; color: var(--muted); }
-.sa-select-wrap { position: relative; }
-.sa-select { width: 100%; min-height: 44px; padding: 0 34px 0 11px; appearance: none;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
+/* Settings rows: label at the left, a content-width picker at the right; the whole row is the label. */
+.sa-settings { margin-top: 8px; display: flex; flex-direction: column; }
+.sa-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 44px; cursor: pointer; }
+.sa-label { flex: 0 0 auto; font-size: 14px; font-weight: 500; color: var(--text); }
+.sa-select-wrap { position: relative; min-width: 0; max-width: min(62%, 320px); }
+.sa-select { width: auto; max-width: 100%; height: 36px; padding: 0 32px 0 11px; appearance: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
   color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .sa-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sa-select:disabled { opacity: .55; cursor: default; }
@@ -185,7 +192,6 @@ const CSS = `
 @media (max-width: 560px) {
   .sa-page { padding: 12px 12px 44px; }
   .sa-header { padding-left: 12px; padding-right: 12px; }
-  .sa-settings { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sa-track, .sa-knob, .sa-summary svg { transition: none; }
