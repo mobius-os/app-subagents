@@ -24,5 +24,27 @@
     "subagents.md",
     "subagents.py",
     "test_subagents.py"
-  ]
+  ],
+  "store": {
+    "category": "developer",
+    "tagline": "Choose which agents Möbius can delegate to.",
+    "description": "Connect and independently enable Claude or Codex subagents, choose provider-specific defaults, and give the Möbius agent one guarded delegation capability.",
+    "keywords": [
+      "subagents",
+      "claude",
+      "codex",
+      "delegation",
+      "helper agents",
+      "provider defaults",
+      "model selection",
+      "reasoning effort"
+    ],
+    "screenshots": [
+      {
+        "src": "static/store/subagents-screen.webp",
+        "alt": "Subagents app with Claude and Codex connected and three example chats that used helpers",
+        "label": "Choose the helpers your agent may use and see what they did."
+      }
+    ]
+  }
 }
