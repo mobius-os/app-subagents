@@ -41,59 +41,67 @@ const CSS = `
   padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
 .sa-header-inner::after { content: ''; position: absolute; inset-inline: 16px; bottom: 0; height: 1px; background: var(--border); }
 .sa-logo { width: 40px; height: 40px; flex: 0 0 auto; object-fit: contain; display: block; }
-.sa-logo-fallback { place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent); font-weight: 750; }
+.sa-logo-fallback { place-items: center; border-radius: 10px; background: var(--surface-2, var(--surface));
+  color: var(--text); font-weight: 750; }
 .sa-titles { min-width: 0; }
-.sa-title { font-size: 16px; font-weight: 680; letter-spacing: -.015em; }
-.sa-subtitle { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
-.sa-refresh { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 10px;
+.sa-title { font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+/* Icon-only: a 36px visible box with a 44px hit area. */
+.sa-refresh { position: relative; margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 9px;
   display: grid; place-items: center; color: var(--muted); background: transparent; cursor: pointer; }
-.sa-refresh:hover { color: var(--text); background: var(--surface-2); }
+@media (hover: hover) { .sa-refresh:hover:not(:disabled) { color: var(--text); background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); } }
 .sa-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sa-refresh::after { content: ''; position: absolute; inset: -4px; }
 .sa-refresh:disabled { opacity: .5; cursor: default; }
 .sa-refresh.is-spinning svg { animation: sa-spin .7s linear infinite; }
 
 .sa-page { width: min(720px, 100%); margin: 0 auto; padding: 20px 16px 56px;
   display: flex; flex-direction: column; gap: 14px; }
 
-.sa-work { border-bottom: 1px solid var(--border); padding: 17px 17px 6px; }
+.sa-work { padding: 17px 17px 6px; }
 .sa-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
 .sa-section-title { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
-.sa-section-note { font-size: 11.5px; color: var(--muted); }
+.sa-section-note { font-size: 12px; color: var(--muted); }
 .sa-run-list { display: grid; }
 .sa-run { border-top: 1px solid var(--border-light); }
 .sa-run:first-child { border-top: 0; }
 .sa-run-row { width: 100%; min-height: 58px; padding: 10px 0; border: 0; background: transparent;
   color: inherit; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   gap: 12px; text-align: left; cursor: pointer; }
-.sa-run-row:hover .sa-run-name { color: var(--accent); }
 .sa-run-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-.sa-run-name { min-width: 0; font-size: 12.5px; font-weight: 670; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sa-run-meta { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 10.8px; }
-.sa-run-status { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 680;
+.sa-run-name { min-width: 0; font-size: 13px; font-weight: 670; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-run-meta { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 12px; }
+.sa-run-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 680;
   color: var(--muted); text-transform: capitalize; }
 .sa-run-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.sa-run-status.is-active { color: var(--accent); }
-.sa-run-status.is-done { color: var(--green); }
-.sa-run-status.is-failed { color: color-mix(in srgb, var(--danger) 76%, var(--text)); }
+.sa-run-status.is-active { color: var(--text); }
+.sa-run-status.is-active::before { background: var(--accent); }
+.sa-run-status.is-done { color: var(--green-text, var(--green)); }
+.sa-run-status.is-failed { color: var(--danger-text, var(--danger)); }
 .sa-run-status.is-waiting { color: var(--text); text-transform: none; }
 .sa-run-status.is-waiting::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .sa-run-question { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
-.sa-run-question-label { font-size: 10.5px; font-weight: 680; color: var(--muted); }
-.sa-run-question-text { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; color: var(--text); }
-.sa-run-question-options { margin: 6px 0 0; padding-left: 18px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.sa-run-question-label { font-size: 12px; font-weight: 680; color: var(--muted); }
+.sa-run-question-text { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; color: var(--text); }
+.sa-run-question-options { margin: 6px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .sa-run-detail { margin: 0 0 12px; padding: 11px; border-radius: 11px; background: var(--surface-2); }
 .sa-run-result { margin: 0; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-  font: 11.5px/1.5 var(--font); color: var(--text); }
+  font: 13px/1.5 var(--font); color: var(--text); scrollbar-width: none; }
+.sa-run-result::-webkit-scrollbar { display: none; }
 .sa-run-actions { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
-.sa-action { min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--text); font: inherit; font-size: 11.5px; font-weight: 650; cursor: pointer; }
-.sa-action:hover { border-color: var(--accent); }
+/* Möbius's question-block Submit size, outlined secondary: the stop action is a row-level action,
+   not the screen's main task. A coarse pointer gets a 44px band. */
+.sa-action { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: fit-content; min-height: var(--card-action-height, 36px); padding: 0 var(--card-action-pad, 16px);
+  border: 1px solid var(--border); border-radius: var(--card-action-radius, 9px); background: transparent; color: var(--text);
+  font: 600 var(--card-action-font, 14px)/1.2 var(--font); white-space: nowrap; cursor: pointer; }
+@media (any-pointer: coarse) { .sa-action::after { content: ''; position: absolute; inset: -5px 0; } }
+@media (hover: hover) { .sa-action:hover { background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); } }
 .sa-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.sa-action.is-danger { color: var(--danger); }
+.sa-action.is-danger { color: var(--danger-text, var(--danger)); }
 .sa-empty { padding: 4px 0 14px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .sa-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
-  font-size: 10px; font-weight: 660; line-height: 1.65; background: var(--surface-2); color: var(--muted); }
+  font-size: 12px; font-weight: 660; line-height: 1.5; background: var(--surface-2); color: var(--muted); }
+/* Provider brand colours (Claude orange, Codex indigo) identify the provider; kept on purpose. */
 .sa-badge.is-claude { color: color-mix(in srgb, #D97752 80%, var(--text)); background: color-mix(in srgb, #D97752 12%, var(--surface-2)); }
 .sa-badge.is-codex { color: color-mix(in srgb, #5B4BE2 82%, var(--text)); background: color-mix(in srgb, #5B4BE2 14%, var(--surface-2)); }
 .sa-chat-runs { border-top: 1px solid var(--border-light); padding-left: 12px;
@@ -101,30 +109,24 @@ const CSS = `
 .sa-chat-runs .sa-run:first-child { border-top: 0; }
 .sa-chat-status { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 
-/* mobius-ui:Card */
-.sa-card { border: 1px solid var(--border); border-radius: 16px;
-  background: color-mix(in srgb, var(--surface) 96%, var(--accent) 4%); overflow: clip;
-  box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+/* mobius-ui:Card — a tonal group per provider; the switch alone shows whether it is enabled. */
+.sa-card { border-radius: 16px; background: var(--surface); overflow: clip; }
 /* /mobius-ui:Card */
-.sa-card.is-enabled { border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
-  box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 9%, transparent); }
 .sa-card-main { padding: 17px; }
 .sa-provider-head { display: flex; align-items: center; gap: 12px; }
 .sa-provider-mark { width: 42px; height: 42px; border-radius: 13px; flex: 0 0 auto;
-  display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border-light); }
-.sa-provider-mark.is-claude { background: color-mix(in srgb, #D97752 12%, var(--surface-2)); }
-.sa-provider-mark.is-codex { background: color-mix(in srgb, #5B4BE2 13%, var(--surface-2)); }
+  display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border-light);
+  background: var(--surface-2, var(--bg)); }
 .sa-provider-mark svg { width: 32px; height: 32px; display: block; }
 .sa-provider-copy { min-width: 0; flex: 1; }
 .sa-provider-name { display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
   font-size: 15px; font-weight: 680; letter-spacing: -.01em; }
 .sa-state { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px;
   border: 0; border-radius: 999px; background: var(--surface-2); color: var(--muted);
-  font-size: 10.5px; font-weight: 650; }
-.sa-state.is-good { color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--surface-2)); }
-.sa-state.is-quiet { color: var(--muted); background: color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
-.sa-state.is-warn { color: color-mix(in srgb, var(--danger) 72%, var(--text));
-  background: color-mix(in srgb, var(--danger) 8%, var(--surface-2)); }
+  font-size: 12px; font-weight: 650; }
+.sa-state.is-good { color: var(--green-text, var(--green)); }
+.sa-state.is-quiet { color: var(--muted); }
+.sa-state.is-warn { color: var(--danger-text, var(--danger)); }
 .sa-provider-desc { margin-top: 3px; font-size: 12px; color: var(--muted); }
 
 .sa-switch { position: relative; min-width: 58px; min-height: 44px; border: 0; padding: 0;
@@ -142,13 +144,11 @@ const CSS = `
 .sa-message { margin-top: 13px; padding: 10px 11px; border-radius: 11px; background: var(--surface-2);
   display: flex; align-items: flex-start; gap: 7px; color: var(--muted); font-size: 12px; line-height: 1.38; }
 .sa-message svg { flex: 0 0 auto; margin-top: 1px; }
-.sa-message.is-note { background: color-mix(in srgb, var(--accent) 6%, var(--surface-2)); }
-.sa-message.is-warn { color: color-mix(in srgb, var(--danger) 72%, var(--text));
-  background: color-mix(in srgb, var(--danger) 7%, var(--surface-2)); }
+.sa-message.is-warn { color: var(--danger-text, var(--danger)); }
 
 .sa-settings { margin-top: 13px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .55fr); gap: 10px; }
 .sa-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.sa-label { font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.sa-label { font-size: 12px; font-weight: 650; color: var(--muted); }
 .sa-select-wrap { position: relative; }
 .sa-select { width: 100%; min-height: 44px; padding: 0 34px 0 11px; appearance: none;
   border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
@@ -162,21 +162,21 @@ const CSS = `
 .sa-summary { list-style: none; min-height: 48px; padding: 0 15px; display: flex; align-items: center;
   gap: 8px; cursor: pointer; color: var(--muted); font-size: 12.5px; font-weight: 600; }
 .sa-summary::-webkit-details-marker { display: none; }
-.sa-summary:hover { color: var(--text); background: var(--surface-2); }
+@media (hover: hover) { .sa-summary:hover { color: var(--text); background: var(--hover-wash, color-mix(in srgb, var(--text) 6%, transparent)); } }
 .sa-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .sa-summary svg { margin-left: auto; transition: transform .16s ease; }
 .sa-details[open] .sa-summary svg { transform: rotate(180deg); }
-.sa-models { padding: 0 15px 13px; display: grid; gap: 7px; }
-.sa-model-row { padding: 9px 10px; border-radius: 9px; background: var(--surface-2);
-  display: flex; align-items: flex-start; gap: 10px; }
+.sa-models { padding: 0 15px 13px; display: grid; }
+.sa-model-row { padding: 10px 2px; display: flex; align-items: flex-start; gap: 10px; }
+.sa-model-row + .sa-model-row { border-top: 1px solid var(--border-light, var(--border)); }
 .sa-model-copy { min-width: 0; flex: 1; }
-.sa-model-name { font-size: 12.5px; font-weight: 650; }
-.sa-model-id { margin-top: 2px; color: var(--muted); font-family: var(--mono); font-size: 10.5px; overflow-wrap: anywhere; }
-.sa-model-role { margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.sa-model-name { font-size: 13px; font-weight: 650; }
+.sa-model-id { margin-top: 2px; color: var(--muted); font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.sa-model-role { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .sa-default-chip { flex: 0 0 auto; padding: 3px 7px; border-radius: 999px;
-  background: var(--accent-dim); color: var(--accent); font-size: 10px; font-weight: 700; }
+  background: var(--surface-2, var(--bg)); color: var(--text); font-size: 12px; font-weight: 700; }
 
-.sa-skeleton { height: 218px; border: 1px solid var(--border); border-radius: 16px;
+.sa-skeleton { height: 218px; border-radius: 16px;
   background: var(--surface); overflow: hidden; position: relative; }
 .sa-skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, var(--surface-2), transparent); animation: sa-shimmer 1.15s infinite; }
@@ -806,7 +806,6 @@ export default function Subagents({ appId, token }) {
         <span className="sa-logo sa-logo-fallback" style={{ display: 'none' }} aria-hidden="true">S</span>
         <div className="sa-titles">
           <div className="sa-title">Subagents</div>
-          <div className="sa-subtitle">Claude and Codex delegation</div>
         </div>
         <button className={'sa-refresh' + (refreshing ? ' is-spinning' : '')}
           onClick={refreshProviders} disabled={refreshing} aria-label="Refresh provider status">
