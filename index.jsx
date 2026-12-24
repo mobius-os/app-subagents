@@ -146,14 +146,12 @@ const CSS = `
 .sa-message svg { flex: 0 0 auto; margin-top: 1px; }
 .sa-message.is-warn { color: var(--danger-text, var(--danger)); }
 
-/* Settings rows: label at the left, a content-width picker at the right; the whole row is the label. */
-.sa-settings { margin-top: 8px; display: flex; flex-direction: column; }
-.sa-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 44px; cursor: pointer; }
-.sa-label { flex: 0 0 auto; font-size: 14px; font-weight: 500; color: var(--text); }
-.sa-select-wrap { position: relative; min-width: 0; max-width: min(62%, 320px); }
-.sa-select { width: auto; max-width: 100%; height: 36px; padding: 0 32px 0 11px; appearance: none;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+.sa-settings { margin-top: 13px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .55fr); gap: 10px; }
+.sa-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sa-label { font-size: 12px; font-weight: 650; color: var(--muted); }
+.sa-select-wrap { position: relative; }
+.sa-select { width: 100%; min-height: 44px; padding: 0 34px 0 11px; appearance: none;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
   color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .sa-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sa-select:disabled { opacity: .55; cursor: default; }
@@ -192,6 +190,7 @@ const CSS = `
 @media (max-width: 560px) {
   .sa-page { padding: 12px 12px 44px; }
   .sa-header { padding-left: 12px; padding-right: 12px; }
+  .sa-settings { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sa-track, .sa-knob, .sa-summary svg { transition: none; }
